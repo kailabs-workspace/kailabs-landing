@@ -3,41 +3,11 @@ import { useState } from "react";
 import { DotMatrix } from "@/components/DotMatrix";
 import { SiteNav } from "@/components/SiteNav";
 import { SiteFooter } from "@/components/SiteFooter";
-import { useI18n } from "@/i18n";
+import { getPageHead, localizePath, useI18n } from "@/i18n";
 import { Layers, Database, Clock, ShieldCheck, Cpu, Workflow, ArrowRight } from "lucide-react";
 
-export const Route = createFileRoute("/integrations")({
-  head: () => ({
-    meta: [
-      { title: "KAI LABS — Architecture & Stack" },
-      {
-        name: "description",
-        content:
-          "The AI-native architecture blueprint: Modular Monoliths, pg-boss background worker clocks, Drizzle ORM, and autonomous AI pipelines.",
-      },
-      {
-        property: "og:title",
-        content: "KAI LABS — Architecture & Stack",
-      },
-      {
-        property: "og:description",
-        content:
-          "The AI-native architecture blueprint: Modular Monoliths, pg-boss background worker clocks, Drizzle ORM, and autonomous AI pipelines.",
-      },
-      { property: "og:image", content: "/isotipo.svg" },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-      {
-        name: "twitter:title",
-        content: "KAI LABS — Architecture & Stack",
-      },
-      {
-        name: "twitter:description",
-        content:
-          "The AI-native architecture blueprint: Modular Monoliths, pg-boss background worker clocks, Drizzle ORM, and autonomous AI pipelines.",
-      },
-    ],
-  }),
+export const Route = createFileRoute("/{-$locale}/integrations")({
+  head: ({ match }) => getPageHead("integrations", match.context.lang),
   component: Integrations,
 });
 
@@ -52,7 +22,7 @@ function Tag({ children }: { children: React.ReactNode }) {
 const layerIcons = [Layers, Database, Clock, ShieldCheck];
 
 function Integrations() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const [activeLayer, setActiveLayer] = useState<number>(0);
 
   const pillars = [
@@ -255,7 +225,7 @@ function Integrations() {
               {t.integrations.bottomPrompt}
             </div>
             <a
-              href="/#contact"
+              href={`${localizePath("/", lang)}#contact`}
               className="inline-flex items-center gap-1.5 bg-lime text-ink px-4 py-2 font-mono text-[11px] font-bold uppercase tracking-widest hover:bg-lime/90 transition-colors"
             >
               <span>{t.integrations.bottomCtaBtn}</span>

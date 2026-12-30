@@ -2,30 +2,50 @@ import type { TranslationDictionary } from "../types";
 
 export const es: TranslationDictionary = {
   meta: {
+    default: {
+      title: "KAI LABS — Consultora de Ingeniería AI-Native",
+      description:
+        "Construimos plataformas de software a medida, automatizamos procesos clave de negocio y desplegamos motores de IA autónomos para empresas con visión de futuro.",
+      ogDescription:
+        "Construimos plataformas de software a medida, automatizamos procesos clave de negocio y desplegamos motores de IA autónomos.",
+      twitterDescription:
+        "Transformamos empresas en organizaciones AI-native con plataformas transaccionales y motores autónomos de workers en segundo plano.",
+    },
     home: {
-      title: "KAI LABS // Consultora de Ingeniería de Software AI-Native",
+      title: "KAI LABS — Consultora de Ingeniería de Software AI-Native",
       description:
-        "Convertimos empresas en organizaciones AI-native. Diseñamos plataformas transaccionales a medida y automatizamos procesos con agentes y workers autónomos.",
+        "Construimos plataformas de software a medida y automatizamos procesos de negocio con motores de IA autónomos y workers en segundo plano.",
     },
-    cases: {
-      title: "KAI LABS // Proyectos & Casos de Estudio",
+    services: {
+      title: "KAI LABS — Servicios AI-Native y Plataforma Insignia",
       description:
-        "Sistemas en producción construidos por KAI LABS: Marketplace Oficia y motores de automatización de alta concurrencia.",
-    },
-    pricing: {
-      title: "KAI LABS // Modelos de Trabajo",
-      description:
-        "Modelos de ingeniería de alta velocidad: Sprints de Transformación, Desarrollo Punta a Punta y Pods Dedicados.",
+        "Plataformas de software a medida de punta a punta, motores transaccionales de workers en segundo plano y nuestro proyecto insignia, Oficia Platform.",
+      ogDescription:
+        "Plataformas de software a medida, motores autónomos en segundo plano y la plataforma insignia Oficia.",
+      twitterDescription:
+        "Plataformas de software a medida y motores autónomos en segundo plano, por KAI LABS.",
     },
     integrations: {
-      title: "KAI LABS // Arquitectura & Stack",
+      title: "KAI LABS — Arquitectura y Stack",
       description:
-        "Plano de arquitectura AI-native: Monolitos modulares, workers autónomos en segundo plano y tipado estricto.",
+        "El plano de arquitectura AI-native: monolitos modulares, workers en segundo plano con pg-boss, Drizzle ORM y pipelines de IA autónomos.",
+    },
+    cases: {
+      title: "KAI LABS — Proyectos y Casos de Estudio",
+      description:
+        "Plataformas en producción y motores de automatización desarrollados por KAI LABS: Oficia Platform, motores logísticos y sistemas de evaluación de riesgo en tiempo real.",
+      twitterDescription:
+        "Plataformas en producción y motores de automatización desarrollados por KAI LABS.",
+    },
+    pricing: {
+      title: "KAI LABS — Modelos de Trabajo",
+      description:
+        "Modelos de ingeniería de alta velocidad: Sprints de Transformación con IA, Desarrollo de Producto de Punta a Punta y Pods de IA Dedicados.",
     },
     dashboard: {
-      title: "KAI LABS // Consola de Telemetría",
+      title: "KAI LABS — Consola de Ingeniería",
       description:
-        "Telemetría en tiempo real de pipelines de entrega de software AI-native y métricas de rendimiento.",
+        "Telemetría de ingeniería en vivo: pipelines autónomos, eventos de generación de código con agentes y colas de workers en segundo plano.",
     },
   },
   nav: {

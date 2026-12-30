@@ -1,5 +1,16 @@
 export type Language = "en" | "es";
 
+export type SeoPage = "home" | "services" | "integrations" | "cases" | "pricing" | "dashboard";
+
+export interface PageMeta {
+  title: string;
+  description: string;
+  /** Defaults to `description`. */
+  ogDescription?: string;
+  /** Defaults to `description`. */
+  twitterDescription?: string;
+}
+
 export interface LogEntry {
   who: "USER" | "KAI" | "SYSTEM" | "DEV" | "AI_AGENT";
   text: string;
@@ -62,13 +73,7 @@ export interface EngagementModel {
 }
 
 export interface TranslationDictionary {
-  meta: {
-    home: { title: string; description: string };
-    cases: { title: string; description: string };
-    pricing: { title: string; description: string };
-    integrations: { title: string; description: string };
-    dashboard: { title: string; description: string };
-  };
+  meta: Record<SeoPage | "default", PageMeta>;
   nav: {
     brandSubtitle: string;
     services: string;

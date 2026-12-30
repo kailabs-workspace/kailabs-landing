@@ -4,40 +4,11 @@ import { DotMatrix } from "@/components/DotMatrix";
 import { SiteNav } from "@/components/SiteNav";
 import { SiteFooter } from "@/components/SiteFooter";
 import { OficiaShowcase } from "@/components/OficiaShowcase";
-import { useI18n } from "@/i18n";
+import { getPageHead, localizePath, useI18n } from "@/i18n";
 import { Cpu, Workflow, Bot, Layers, CheckCircle2, ArrowRight } from "lucide-react";
 
-export const Route = createFileRoute("/services")({
-  head: () => ({
-    meta: [
-      { title: "KAI LABS — AI-Native Services & Flagship Platform" },
-      {
-        name: "description",
-        content:
-          "End-to-end bespoke software platforms, transactional background worker engines, and our flagship project Oficia Platform.",
-      },
-      {
-        property: "og:title",
-        content: "KAI LABS — AI-Native Services & Flagship Platform",
-      },
-      {
-        property: "og:description",
-        content:
-          "Bespoke software platforms, autonomous background engines, and the Oficia flagship platform.",
-      },
-      { property: "og:image", content: "/isotipo.svg" },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-      {
-        name: "twitter:title",
-        content: "KAI LABS — AI-Native Services & Flagship Platform",
-      },
-      {
-        name: "twitter:description",
-        content: "Bespoke software platforms and autonomous background engines by KAI LABS.",
-      },
-    ],
-  }),
+export const Route = createFileRoute("/{-$locale}/services")({
+  head: ({ match }) => getPageHead("services", match.context.lang),
   component: ServicesPage,
 });
 
@@ -84,7 +55,7 @@ function SectionHeader({
 const serviceIcons = [Cpu, Workflow, Bot, Layers];
 
 function ServicesPage() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
 
   return (
     <div className="relative min-h-screen bg-ink text-foreground overflow-x-hidden selection:bg-lime selection:text-ink">
@@ -191,7 +162,7 @@ function ServicesPage() {
             </p>
           </div>
           <a
-            href="/#contact"
+            href={`${localizePath("/", lang)}#contact`}
             className="inline-flex items-center gap-1.5 bg-lime text-ink px-4 py-2 font-mono text-[11px] font-bold uppercase tracking-widest hover:bg-lime/90 transition-all shrink-0 tactile-shadow"
           >
             <span>{t.home.servicesCta.btn}</span>

@@ -231,6 +231,14 @@ export interface TranslationDictionary {
       remoteLocation: string;
     };
 
+    agentChat: {
+      script: { who: "USER" | "KAI"; text: string }[];
+      transcriptSys: string;
+      liveTranscript: string;
+      active: string;
+      replay: string;
+    };
+
     footer: {
       endOfFile: string;
       contact: string;

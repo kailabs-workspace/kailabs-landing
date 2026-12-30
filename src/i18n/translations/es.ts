@@ -387,6 +387,17 @@ export const es: TranslationDictionary = {
       remoteLocation: "Pods Remotos · Américas & Europa",
     },
 
+    agentChat: {
+      script: [
+        { who: "USER", text: "Desplegar worker autónomo de recepción de órdenes." },
+        { who: "KAI", text: "Aprovisionando cola pg-boss y validando esquema..." },
+      ],
+      transcriptSys: "SYS // TRANSCRIPCIÓN",
+      liveTranscript: "TRANSCRIPCIÓN_EN_VIVO",
+      active: "ACTIVO",
+      replay: "REPETIR",
+    },
+
     footer: {
       endOfFile: "/// FIN DE ARCHIVO",
       contact: "CONTACTO",

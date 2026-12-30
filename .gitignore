@@ -33,3 +33,13 @@ src/routeTree.gen.ts
 *.njsproj
 *.sln
 *.sw?
+
+# Personal agent configuration and local worktrees (not shared)
+AGENTS.md
+AGENTS.local.md
+CLAUDE.md
+CLAUDE.local.md
+.claude/
+.worktree/
+.atl/
+.local/

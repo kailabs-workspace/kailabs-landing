@@ -9,11 +9,11 @@ export function SiteNav() {
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
 
   const links = [
-    { to: "/services", label: t.nav.services },
-    { to: "/integrations", label: t.nav.architecture },
-    { to: "/cases", label: t.nav.cases },
-    { to: "/pricing", label: t.nav.engagement },
-    { to: "/dashboard", label: t.nav.console },
+    { to: "/{-$locale}/services", label: t.nav.services },
+    { to: "/{-$locale}/integrations", label: t.nav.architecture },
+    { to: "/{-$locale}/cases", label: t.nav.cases },
+    { to: "/{-$locale}/pricing", label: t.nav.engagement },
+    { to: "/{-$locale}/dashboard", label: t.nav.console },
   ] as const;
 
   return (
@@ -21,7 +21,7 @@ export function SiteNav() {
       <div className="mx-auto max-w-7xl flex items-center justify-between px-3 sm:px-5 py-2.5 font-mono text-[10px] tracking-widest uppercase">
         {/* BRAND LOGO LOCKUP (ENLARGED) */}
         <Link
-          to="/"
+          to="/{-$locale}"
           className="flex items-center gap-3.5 group transition-all duration-300 shrink-0"
         >
           <img

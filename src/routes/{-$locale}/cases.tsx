@@ -3,7 +3,7 @@ import { useState, useEffect } from "react";
 import { DotMatrix } from "@/components/DotMatrix";
 import { SiteNav } from "@/components/SiteNav";
 import { SiteFooter } from "@/components/SiteFooter";
-import { useI18n } from "@/i18n";
+import { getPageHead, localizePath, useI18n } from "@/i18n";
 import type { LogEntry } from "@/i18n/types";
 import {
   ChevronDown,
@@ -15,37 +15,8 @@ import {
   Layers,
 } from "lucide-react";
 
-export const Route = createFileRoute("/cases")({
-  head: () => ({
-    meta: [
-      { title: "KAI LABS — Projects & Case Studies" },
-      {
-        name: "description",
-        content:
-          "Production platforms and automation engines engineered by KAI LABS: Oficia Platform, logistics engines, and real-time underwriting systems.",
-      },
-      {
-        property: "og:title",
-        content: "KAI LABS — Projects & Case Studies",
-      },
-      {
-        property: "og:description",
-        content:
-          "Production platforms and automation engines engineered by KAI LABS: Oficia Platform, logistics engines, and real-time underwriting systems.",
-      },
-      { property: "og:image", content: "/isotipo.svg" },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-      {
-        name: "twitter:title",
-        content: "KAI LABS — Projects & Case Studies",
-      },
-      {
-        name: "twitter:description",
-        content: "Production platforms and automation engines engineered by KAI LABS.",
-      },
-    ],
-  }),
+export const Route = createFileRoute("/{-$locale}/cases")({
+  head: ({ match }) => getPageHead("cases", match.context.lang),
   component: Cases,
 });
 
@@ -58,7 +29,7 @@ function Tag({ children }: { children: React.ReactNode }) {
 }
 
 function Cases() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const [openCaseId, setOpenCaseId] = useState<string>("oficia-platform");
 
   return (
@@ -234,7 +205,7 @@ function Cases() {
                               </a>
                             )}
                             <a
-                              href="/#contact"
+                              href={`${localizePath("/", lang)}#contact`}
                               className="inline-flex items-center gap-1.5 border border-bone/30 px-3 py-1.5 font-mono text-[11px] uppercase text-foreground hover:border-lime hover:text-lime transition-colors"
                             >
                               <ExternalLink className="w-3 h-3" />

@@ -2,30 +2,49 @@ import type { TranslationDictionary } from "../types";
 
 export const en: TranslationDictionary = {
   meta: {
+    default: {
+      title: "KAI LABS — AI-Native Engineering Consultancy",
+      description:
+        "We build bespoke software platforms, automate core business processes, and deploy autonomous AI engines for forward-thinking enterprises.",
+      ogDescription:
+        "We build bespoke software platforms, automate core business processes, and deploy autonomous AI engines.",
+      twitterDescription:
+        "We transform enterprises into AI-native organizations by building transactional platforms and autonomous background worker engines.",
+    },
     home: {
-      title: "KAI LABS // AI-Native Software Engineering Consultancy",
+      title: "KAI LABS — AI-Native Software Engineering Consultancy",
       description:
-        "We build bespoke software platforms and automate business operations with autonomous AI engines and background worker systems.",
+        "We build bespoke software platforms and automate business workflows with autonomous AI engines and background workers.",
     },
-    cases: {
-      title: "KAI LABS // Projects & Case Studies",
+    services: {
+      title: "KAI LABS — AI-Native Services & Flagship Platform",
       description:
-        "Production systems engineered by KAI LABS: Oficia Platform marketplace and high-concurrency automation engines.",
-    },
-    pricing: {
-      title: "KAI LABS // Engagement Models",
-      description:
-        "High-velocity engineering models: Transformation Sprints, End-to-End Product Builds, and Dedicated AI Pods.",
+        "End-to-end bespoke software platforms, transactional background worker engines, and our flagship project Oficia Platform.",
+      ogDescription:
+        "Bespoke software platforms, autonomous background engines, and the Oficia flagship platform.",
+      twitterDescription:
+        "Bespoke software platforms and autonomous background engines by KAI LABS.",
     },
     integrations: {
-      title: "KAI LABS // Architecture & Stack",
+      title: "KAI LABS — Architecture & Stack",
       description:
-        "The AI-native architecture blueprint: Modular monoliths, pg-boss background worker clocks, and strict type safety.",
+        "The AI-native architecture blueprint: Modular Monoliths, pg-boss background worker clocks, Drizzle ORM, and autonomous AI pipelines.",
+    },
+    cases: {
+      title: "KAI LABS — Projects & Case Studies",
+      description:
+        "Production platforms and automation engines engineered by KAI LABS: Oficia Platform, logistics engines, and real-time underwriting systems.",
+      twitterDescription: "Production platforms and automation engines engineered by KAI LABS.",
+    },
+    pricing: {
+      title: "KAI LABS — Engagement Models",
+      description:
+        "High-velocity engineering models: AI Transformation Sprints, End-to-End Product Builds, and Dedicated AI Pods.",
     },
     dashboard: {
-      title: "KAI LABS // Telemetry Console",
+      title: "KAI LABS — Engineering Console",
       description:
-        "Real-time engineering telemetry of AI-native software pipelines and worker performance metrics.",
+        "Live engineering telemetry: autonomous pipelines, agentic code generation events, and background worker queues.",
     },
   },
   nav: {

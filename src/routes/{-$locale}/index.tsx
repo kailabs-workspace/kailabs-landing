@@ -8,41 +8,11 @@ import { SiteNav } from "@/components/SiteNav";
 import { SiteFooter } from "@/components/SiteFooter";
 import { InteractiveTransformationDemo } from "@/components/InteractiveTransformationDemo";
 import { InteractiveStorytelling } from "@/components/InteractiveStorytelling";
-import { useI18n } from "@/i18n";
+import { getPageHead, useI18n } from "@/i18n";
 import { ArrowRight, CheckCircle2, Send, Building2, Mail, Clock, Sparkles } from "lucide-react";
 
-export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: "KAI LABS — AI-Native Software Engineering Consultancy" },
-      {
-        name: "description",
-        content:
-          "We build bespoke software platforms and automate business workflows with autonomous AI engines and background workers.",
-      },
-      {
-        property: "og:title",
-        content: "KAI LABS — AI-Native Software Engineering Consultancy",
-      },
-      {
-        property: "og:description",
-        content:
-          "We build bespoke software platforms and automate business workflows with autonomous AI engines and background workers.",
-      },
-      { property: "og:image", content: "/isotipo.svg" },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-      {
-        name: "twitter:title",
-        content: "KAI LABS — AI-Native Software Engineering Consultancy",
-      },
-      {
-        name: "twitter:description",
-        content:
-          "We build bespoke software platforms and automate business workflows with autonomous AI engines and background workers.",
-      },
-    ],
-  }),
+export const Route = createFileRoute("/{-$locale}/")({
+  head: ({ match }) => getPageHead("home", match.context.lang),
   component: Index,
 });
 
@@ -190,7 +160,7 @@ function Index() {
                   <ArrowRight className="w-3.5 h-3.5" />
                 </a>
                 <Link
-                  to="/services"
+                  to="/{-$locale}/services"
                   className="inline-flex items-center gap-1.5 border border-bone/30 bg-ink/60 px-4.5 py-2.5 sm:px-5 sm:py-3 font-mono text-[11px] sm:text-xs uppercase tracking-widest text-foreground hover:border-lime hover:text-lime transition-all"
                 >
                   <Sparkles className="w-3 h-3 text-lime" />

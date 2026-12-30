@@ -3,41 +3,11 @@ import { useEffect, useState, useRef } from "react";
 import { DotMatrix } from "@/components/DotMatrix";
 import { SiteNav } from "@/components/SiteNav";
 import { SiteFooter } from "@/components/SiteFooter";
-import { useI18n } from "@/i18n";
+import { getPageHead, useI18n } from "@/i18n";
 import { Terminal, CheckCircle2, ShieldAlert, Workflow, Code2 } from "lucide-react";
 
-export const Route = createFileRoute("/dashboard")({
-  head: () => ({
-    meta: [
-      { title: "KAI LABS — Engineering Console" },
-      {
-        name: "description",
-        content:
-          "Live engineering telemetry: autonomous pipelines, agentic code generation events, and background worker queues.",
-      },
-      {
-        property: "og:title",
-        content: "KAI LABS — Engineering Console",
-      },
-      {
-        property: "og:description",
-        content:
-          "Live engineering telemetry: autonomous pipelines, agentic code generation events, and background worker queues.",
-      },
-      { property: "og:image", content: "/isotipo.svg" },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-      {
-        name: "twitter:title",
-        content: "KAI LABS — Engineering Console",
-      },
-      {
-        name: "twitter:description",
-        content:
-          "Live engineering telemetry: autonomous pipelines, agentic code generation events, and background worker queues.",
-      },
-    ],
-  }),
+export const Route = createFileRoute("/{-$locale}/dashboard")({
+  head: ({ match }) => getPageHead("dashboard", match.context.lang),
   component: Dashboard,
 });
 

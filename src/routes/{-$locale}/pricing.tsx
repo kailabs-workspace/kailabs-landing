@@ -2,41 +2,11 @@ import { createFileRoute } from "@tanstack/react-router";
 import { DotMatrix } from "@/components/DotMatrix";
 import { SiteNav } from "@/components/SiteNav";
 import { SiteFooter } from "@/components/SiteFooter";
-import { useI18n } from "@/i18n";
+import { getPageHead, localizePath, useI18n } from "@/i18n";
 import { Check, ShieldCheck, ArrowRight, Clock, Target, Sparkles, Layers } from "lucide-react";
 
-export const Route = createFileRoute("/pricing")({
-  head: () => ({
-    meta: [
-      { title: "KAI LABS — Engagement Models" },
-      {
-        name: "description",
-        content:
-          "High-velocity engineering models: AI Transformation Sprints, End-to-End Product Builds, and Dedicated AI Pods.",
-      },
-      {
-        property: "og:title",
-        content: "KAI LABS — Engagement Models",
-      },
-      {
-        property: "og:description",
-        content:
-          "High-velocity engineering models: AI Transformation Sprints, End-to-End Product Builds, and Dedicated AI Pods.",
-      },
-      { property: "og:image", content: "/isotipo.svg" },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-      {
-        name: "twitter:title",
-        content: "KAI LABS — Engagement Models",
-      },
-      {
-        name: "twitter:description",
-        content:
-          "High-velocity engineering models: AI Transformation Sprints, End-to-End Product Builds, and Dedicated AI Pods.",
-      },
-    ],
-  }),
+export const Route = createFileRoute("/{-$locale}/pricing")({
+  head: ({ match }) => getPageHead("pricing", match.context.lang),
   component: Pricing,
 });
 
@@ -49,7 +19,7 @@ function Tag({ children }: { children: React.ReactNode }) {
 }
 
 function Pricing() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
 
   return (
     <div className="relative min-h-screen bg-ink text-foreground overflow-hidden selection:bg-lime selection:text-ink">
@@ -142,7 +112,7 @@ function Pricing() {
 
                 <div className="pt-2.5 border-t border-bone/15">
                   <a
-                    href="/#contact"
+                    href={`${localizePath("/", lang)}#contact`}
                     className={`w-full py-2 font-mono text-[11px] font-bold uppercase tracking-widest flex items-center justify-center gap-1.5 transition-all ${
                       isFeatured
                         ? "bg-lime text-ink hover:bg-lime/90"

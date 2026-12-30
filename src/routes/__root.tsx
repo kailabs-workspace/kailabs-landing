@@ -6,16 +6,28 @@ import {
   useRouter,
   useRouterState,
   HeadContent,
+  type ErrorComponentProps,
   Scripts,
 } from "@tanstack/react-router";
-import { I18nProvider, useI18n } from "../i18n";
+import { useEffect } from "react";
+import {
+  DEFAULT_LANGUAGE,
+  getDefaultMetaTags,
+  getLanguageFromPathname,
+  getPreferredLanguage,
+  I18nProvider,
+  localizePath,
+  stripLocale,
+  toLocaleParam,
+  useI18n,
+} from "../i18n";
 import { ThemeProvider } from "../theme";
 import { PerpendicularTransition } from "../components/PerpendicularTransition";
 
 import appCss from "../styles.css?url";
 
 function NotFoundComponent() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   return (
     <div className="flex min-h-screen items-center justify-center bg-ink text-foreground px-4">
       <div className="max-w-md text-center border border-bone/20 bg-ink/90 p-8 corner-ticks">
@@ -26,7 +38,8 @@ function NotFoundComponent() {
         <p className="mt-2 text-xs font-mono text-muted-foreground">{t.notFound.desc}</p>
         <div className="mt-6">
           <Link
-            to="/"
+            to="/{-$locale}"
+            params={{ locale: toLocaleParam(lang) }}
             className="inline-flex items-center justify-center bg-lime text-ink px-5 py-2.5 font-mono text-xs font-bold uppercase tracking-widest hover:bg-lime/90 transition-colors"
           >
             {t.notFound.goHome}
@@ -37,10 +50,10 @@ function NotFoundComponent() {
   );
 }
 
-function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
+function ErrorComponent({ error, reset }: ErrorComponentProps) {
   console.error(error);
   const router = useRouter();
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-ink text-foreground px-4">
@@ -58,7 +71,7 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
             {t.error.tryAgain}
           </button>
           <a
-            href="/"
+            href={localizePath("/", lang)}
             className="inline-flex items-center justify-center border border-bone/30 px-4 py-2 font-mono text-xs uppercase text-foreground hover:border-lime hover:text-lime transition-colors"
           >
             {t.error.goHome}
@@ -70,32 +83,13 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
-  head: () => ({
+  beforeLoad: ({ location }) => ({ lang: getLanguageFromPathname(location.pathname) }),
+  head: ({ match }) => ({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "KAI LABS — AI-Native Engineering Consultancy" },
-      {
-        name: "description",
-        content:
-          "We build bespoke software platforms, automate core business processes, and deploy autonomous AI engines for forward-thinking enterprises.",
-      },
       { name: "author", content: "KAI LABS" },
-      { property: "og:title", content: "KAI LABS — AI-Native Engineering Consultancy" },
-      {
-        property: "og:description",
-        content:
-          "We build bespoke software platforms, automate core business processes, and deploy autonomous AI engines.",
-      },
-      { property: "og:type", content: "website" },
-      { property: "og:image", content: "/isotipo.svg" },
-      { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "KAI LABS — AI-Native Engineering Consultancy" },
-      {
-        name: "twitter:description",
-        content:
-          "We transform enterprises into AI-native organizations by building transactional platforms and autonomous background worker engines.",
-      },
+      ...getDefaultMetaTags(match.context.lang),
     ],
     links: [
       {
@@ -110,9 +104,35 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   errorComponent: ErrorComponent,
 });
 
+function useUrlLanguage() {
+  return useRouterState({ select: (state) => getLanguageFromPathname(state.location.pathname) });
+}
+
+/**
+ * Sends a visitor who prefers another language from an unprefixed URL to its localized version.
+ * Runs once per page load, after hydration, so the server response depends only on the URL.
+ * Prefixed URLs are explicit and never redirect.
+ */
+function usePreferredLanguageRedirect() {
+  const router = useRouter();
+
+  useEffect(() => {
+    const { pathname, searchStr, hash } = router.state.location;
+    const preferred = getPreferredLanguage();
+    if (getLanguageFromPathname(pathname) !== DEFAULT_LANGUAGE || preferred === DEFAULT_LANGUAGE) {
+      return;
+    }
+    router.history.replace(
+      `${localizePath(pathname, preferred)}${searchStr}${hash ? `#${hash}` : ""}`,
+    );
+  }, [router]);
+}
+
 function RootShell({ children }: { children: React.ReactNode }) {
+  const lang = useUrlLanguage();
+
   return (
-    <html lang="en">
+    <html lang={lang}>
       <head>
         <script
           dangerouslySetInnerHTML={{
@@ -140,15 +160,16 @@ function RootShell({ children }: { children: React.ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
-  const pathname = useRouterState({
-    select: (state) => state.location.pathname,
-  });
+  const lang = useUrlLanguage();
+  // Without the locale, so switching languages keeps the page mounted instead of replacing it.
+  const pagePath = useRouterState({ select: (state) => stripLocale(state.location.pathname) });
+  usePreferredLanguageRedirect();
 
   return (
     <QueryClientProvider client={queryClient}>
       <ThemeProvider>
-        <I18nProvider>
-          <PerpendicularTransition pathname={pathname}>
+        <I18nProvider lang={lang}>
+          <PerpendicularTransition pathname={pagePath}>
             <Outlet />
           </PerpendicularTransition>
         </I18nProvider>

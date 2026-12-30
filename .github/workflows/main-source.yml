@@ -1,0 +1,29 @@
+name: Main source branch
+
+# Rulesets cannot restrict the source branch of a PR, so this check does.
+# It is a separate workflow because it also needs the `edited` event: changing
+# a PR's base to main does not trigger the default pull_request types.
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, edited]
+
+permissions: {}
+
+jobs:
+  # The job name is a required check in .github/rulesets/main.json.
+  main-source:
+    name: main-source
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Require develop as the head branch
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+          HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+        run: |
+          # The repository check rejects a fork's own "develop" branch.
+          if [[ "$HEAD_REPO" != "$GITHUB_REPOSITORY" || "$HEAD_REF" != "develop" ]]; then
+            echo "::error::Only develop can be merged into main. Open this PR against develop instead."
+            exit 1
+          fi
